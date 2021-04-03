@@ -13,7 +13,6 @@ pjsua2.pyのインストール手順は[こちら](https://www.pjsip.org/docs/bo
 configureは--enable-sharedオプションなしで実行してください。
 
 <pre>
-cd your-pjsip2-root-dir
 ./configure
 make dep
 make
@@ -26,7 +25,6 @@ make install
 pjsua.pyのインストール手順は[こちら](https://trac.pjsip.org/repos/wiki/Python_SIP/Build_Install)。
 
 <pre>
-cd your-pjsip-root-dir
 ./configure
 make dep
 make
