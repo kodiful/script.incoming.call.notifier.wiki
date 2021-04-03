@@ -9,7 +9,12 @@
 
 IP電話ルータ等のSIPサーバと通信するために、Kodi 19 “Matrix” 以降のバージョンをご利用の方はpjsua2.pyを、Kodi 18 “Leia” 以前のバージョンをご利用の方はpjsua.pyを事前にインストールしてください。インストール後、[アドオン設定（SIP設定）](3.アドオン設定（SIP設定）#pjsuapyのパス)でpjsua2.py（pjsua.py）のパスを指定してください。
 
-pjsua2.pyのインストール手順は[こちら](https://www.pjsip.org/docs/book-latest/html/intro_pjsua2.html#building-pjsua2)。`configure`は`--enable-shared`オプションなしで実行してください。
+pjsua2.pyのインストール手順は[こちら](https://www.pjsip.org/docs/book-latest/html/intro_pjsua2.html#building-pjsua2)。
+configureは--enable-sharedオプションなしで実行してください。
+
+> ./configure
+> make dep & make
+> sudo make install
 
 pjsua.pyのインストール手順は[こちら](https://trac.pjsip.org/repos/wiki/Python_SIP/Build_Install)。
 
