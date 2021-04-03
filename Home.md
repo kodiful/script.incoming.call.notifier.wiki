@@ -21,6 +21,12 @@ make
 make install
 </pre>
 
+pjsua2.pyは以下のディレクトリにインストールされます。
+
+<pre>
+(ホームディレクトリ)/Library/Python/2.7/lib/python/site-packages/pjsua2.py
+</pre>
+
 pjsua.pyのインストール手順は[こちら](https://trac.pjsip.org/repos/wiki/Python_SIP/Build_Install)。
 
 <pre>
@@ -29,6 +35,12 @@ make dep
 make
 cd pjsip-apps/src/python
 sudo make
+</pre>
+
+pjsua2.pyは以下のディレクトリにインストールされます。
+
+<pre>
+/Library/Python/2.7/site-packages/pjsua.py
 </pre>
 
 ### メール通知、LINE通知の利用について
