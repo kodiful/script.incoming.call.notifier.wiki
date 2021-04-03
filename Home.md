@@ -37,7 +37,7 @@ cd pjsip-apps/src/python
 sudo make
 </pre>
 
-pjsua2.pyは以下のディレクトリにインストールされます。
+pjsua.pyは以下のディレクトリにインストールされます。
 
 <pre>
 /Library/Python/2.7/site-packages/pjsua.py
