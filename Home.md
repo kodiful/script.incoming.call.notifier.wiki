@@ -16,7 +16,6 @@ configureは--enable-sharedオプションなしで実行してください。
 ./configure
 make dep
 make
-sudo make install
 cd pjsip-apps/src/swig
 make
 make install
