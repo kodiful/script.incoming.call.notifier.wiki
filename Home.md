@@ -12,7 +12,9 @@ IP電話ルータ等のSIPサーバと通信するために、Kodi 19 “Matrix�
 _pjsua2.py_ のインストール手順は[こちら](https://www.pjsip.org/docs/book-latest/html/intro_pjsua2.html#building-pjsua2)。_configure_ は _-enable-shared_ オプションなしで実行してください。
 
 `./configure
+
 make dep & make
+
 sudo make install`
 
 _pjsua.py_ のインストール手順は[こちら](https://trac.pjsip.org/repos/wiki/Python_SIP/Build_Install)。
