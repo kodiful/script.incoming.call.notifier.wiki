@@ -12,12 +12,27 @@ IP電話ルータ等のSIPサーバと通信するために、Kodi 19 “Matrix�
 pjsua2.pyのインストール手順は[こちら](https://www.pjsip.org/docs/book-latest/html/intro_pjsua2.html#building-pjsua2)。
 configureは--enable-sharedオプションなしで実行してください。
 
-<pre>./configure
-make dep & make
-sudo make install</pre>
+<pre>
+cd your-pjsip2-root-dir
+./configure
+make dep
+make
+sudo make install
+cd pjsip-apps/src/swig
+make
+make install
+</pre>
 
 pjsua.pyのインストール手順は[こちら](https://trac.pjsip.org/repos/wiki/Python_SIP/Build_Install)。
 
+<pre>
+cd your-pjsip-root-dir
+./configure
+make dep
+make
+cd pjsip-apps/src/python
+sudo make
+</pre>
 
 ### メール通知、LINE通知の利用について
 
