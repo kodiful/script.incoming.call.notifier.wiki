@@ -7,7 +7,7 @@
 
 ### 外部プログラムのインストール
 
-IP電話ルータ等のSIPサーバと通信するために、Kodi 19 “Matrix” 以降のバージョンをご利用の方は _pjsua2.py_ を、Kodi 18 “Leia” 以前のバージョンをご利用の方は _pjsua.py_ を事前にインストールしてください。それぞれ、以下のページの手順にしたがってインストールしてください。
+IP電話ルータ等のSIPサーバと通信するために、Kodi 19 “Matrix” 以降のバージョンをご利用の方は _pjsua2.py_ を、Kodi 18 “Leia” 以前のバージョンをご利用の方は _pjsua.py_ を事前にインストールしてください。
 
 _pjsua2.py_ のインストール手順は[こちら](https://www.pjsip.org/docs/book-latest/html/intro_pjsua2.html#building-pjsua2)。_configure_ は _-enable-shared_ オプションなしで実行してください。
 _pjsua.py_ のインストール手順は[こちら](https://trac.pjsip.org/repos/wiki/Python_SIP/Build_Install)。
