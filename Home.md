@@ -21,7 +21,7 @@ make
 make install
 </pre>
 
-pjsua2.pyは以下のパスにインストールされます。
+pjsua2.pyは、macOSでは以下のパスにインストールされます。
 
 <pre>
 (ホームディレクトリ)/Library/Python/(3.x)/lib/python/site-packages/pjsua2.py
@@ -37,7 +37,7 @@ cd pjsip-apps/src/python
 sudo make
 </pre>
 
-pjsua.pyは以下のパスにインストールされます。
+pjsua.pyは、macOSでは以下のパスにインストールされます。
 
 <pre>
 /Library/Python/(2.x)/site-packages/pjsua.py
