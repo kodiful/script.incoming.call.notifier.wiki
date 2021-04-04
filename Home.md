@@ -98,25 +98,30 @@ SIPサーバとの通信に問題がある場合は _SIP registration failed (nn
 
 #### _customsearch.py_ サンプルソース
 <pre>
-import urllib
+import re
+from urllib.request import urlopen
 from bs4 import BeautifulSoup
 
 def search(key):
-    try:
-        # 番号案内ページのURL
-        url = 'https://www.telnavi.jp/phone/%s' % key
-        # ページ読み込み
-        res = urllib.urlopen(url)
-        status = res.getcode()
-        if status == 200:
-            # タグ抽出
-            html = res.read()
-            soup = BeautifulSoup(html, 'html.parser')
-            name = soup.find('td',{'itemprop':'name'}).get_text().strip()
+    # 番号案内ページのURL
+    url = 'https://www.telnavi.jp/phone/%s' % key
+    # ページ読み込み
+    res = urlopen(url)
+    status = res.getcode()
+    if status == 200:
+        # タグ抽出
+        html = res.read()
+        soup = BeautifulSoup(html, 'html.parser')
+        title = soup.find('title').get_text()
+        # 電話番号0312345678の情報は？｜電話番号検索の電話帳ナビ
+        # 電話番号0353211111は東京都／本庁代表
+        m = re.match(r'^電話番号([0-9]+)は(.*)$', title)
+        if m:
+            name = m.group(2)
         else:
             name = None
-        res.close()
-    except:
+    else:
         name = None
+    res.close()
     return name
 </pre>
