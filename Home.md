@@ -21,33 +21,17 @@ make
 make install
 </pre>
 
-pjsua2.pyは、macOSでは以下のパスにインストールされます。
+pjsua2.pyのパスは、pjsua2.pyをインストールしたPCで以下のpythonコードを実行して確認できます。
 
 <pre>
-(ホームディレクトリ)/Library/Python/(3.x)/lib/python/site-packages/pjsua2.py
+import pjsua2
+print(pjsua2.__file__)
 </pre>
 
-pjsua.pyのインストール手順は[こちら](https://trac.pjsip.org/repos/wiki/Python_SIP/Build_Install)。
 
-<pre>
-./configure
-make dep
-make
-cd pjsip-apps/src/python
-sudo make
-</pre>
+### LINEによる着信通知について
 
-pjsua.pyは、macOSでは以下のパスにインストールされます。
-
-<pre>
-/Library/Python/(2.x)/site-packages/pjsua.py
-</pre>
-
-### メール通知、LINE通知の利用について
-
-メール通知を利用する場合は、事前に[電子メールクライアント](http://kodiful.com/email/)をインストールしてください。
-LINE通知を利用する場合は、事前に[LINE Notifyハンドラ](http://kodiful.com/line/)をインストールしてください。
-
+LINE Notifyサービスが2025年3月31日をもって[サービス終了](https://notify-bot.line.me/closing-announce)したため、アドオンによるLINE通知のサポートは終了しました。LINEに着信を通知するには、LINE側の[Messaging API](https://developers.line.biz/ja/services/messaging-api/)との間を仲介するサーバアプリをユーザ側で用意する必要があります。
 
 
 ### 起動時の通知
@@ -86,42 +70,7 @@ SIPサーバとの通信に問題がある場合は _SIP registration failed (nn
 ウェブ検索は、[アドオン設定（その他）](5.アドオン設定（その他）#番号検索スクリプトのパス)で指定する番号検索スクリプトで[カスタマイズ](#発信元番号検索のカスタマイズ)できますが、番号検索スクリプトを指定しない場合は[電話帳ナビ（www.telnavi.jp）](https://www.telnavi.jp)で発信元番号が検索されます。
 検索結果はキャッシュに保存され、次に同じ番号から着信があった場合、ウェブ検索することなく保存されている情報を表示します。
 
-ウェブ検索にあたっては以下にご注意ください。
+ウェブ検索については以下にご注意ください。
 
 * ウェブ検索時には発信元番号が検索先に通知されます。
 * ウェブ検索は検索先サイトの利用条件にしたがってください。番号検索スクリプトを指定しない場合は[電話帳ナビ（www.telnavi.jp）](https://www.telnavi.jp)で発信元番号が検索されます。同サイトの[サイト利用規約](https://www.telnavi.jp/agreement/)、[免責事項](https://www.telnavi.jp/qualification/)、[個人情報保護方針](https://www.telnavi.jp/privacy/)に同意の上でご利用ください。
-
-### 発信元番号検索のカスタマイズ
-
-番号検索スクリプトとして、発信元番号の数字列（文字列）から発信者を検索する関数 _search_ をPythonで記述したファイルを _customsearch.py_ として指定してください。 
- _search_ は発信元番号の数字列（文字列）を引数とし、検索結果文字列（検索結果がない場合は _None_ ）を返す関数です。
-
-#### _customsearch.py_ サンプルソース
-<pre>
-import re
-from urllib.request import urlopen
-from bs4 import BeautifulSoup
-
-def search(key):
-    # 番号案内ページのURL
-    url = 'https://www.telnavi.jp/phone/%s' % key
-    # ページ読み込み
-    res = urlopen(url)
-    status = res.getcode()
-    if status == 200:
-        # タグ抽出
-        html = res.read()
-        soup = BeautifulSoup(html, 'html.parser')
-        title = soup.find('title').get_text()
-        # 電話番号0312345678の情報は？｜電話番号検索の電話帳ナビ
-        # 電話番号0353211111は東京都／本庁代表
-        m = re.match(r'^電話番号([0-9]+)は(.*)$', title)
-        if m:
-            name = m.group(2)
-        else:
-            name = None
-    else:
-        name = None
-    res.close()
-    return name
-</pre>
